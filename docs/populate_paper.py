@@ -123,12 +123,25 @@ def _safe_get(row, *keys):
 
 # ── Load ML results ───────────────────────────────────────────────────────────
 
+# Classifiers reported in the paper. Runs may additionally contain xgboost
+# (trained only when the package is installed), but including it for some
+# sources and not others would make the best-classifier comparison
+# asymmetric (best-of-4 vs best-of-3). Restrict to the common set.
+_PAPER_CLASSIFIERS = {"random_forest", "gradient_boost", "svm"}
+
+
 def load_ml_detail(run_id: str, merge_run_id: str = None) -> pd.DataFrame:
     def _load_one(rid):
         for stem in ("cross_bar_detail", "cross_bar_summary"):
             p = OUTPUTS / f"{stem}__{rid}.csv"
             if p.exists():
                 df = pd.read_csv(p)
+                n_raw = len(df)
+                if "classifier" in df.columns:
+                    df = df[df["classifier"].isin(_PAPER_CLASSIFIERS)]
+                    if len(df) < n_raw:
+                        print(f"  [filter] dropped {n_raw - len(df)} rows from "
+                              f"classifiers outside {sorted(_PAPER_CLASSIFIERS)}")
                 print(f"  Loaded {p.name}  ({len(df)} rows)")
                 return df
         print(f"  [WARN] No cross_bar_detail/summary CSV for run_id={rid}")
