@@ -1,0 +1,736 @@
+% ============================================================
+%  references.bib — Information Bars Paper
+%  Revised and expanded bibliography.
+%
+%  SCOPE RULE:
+%  Empirical claims use crypto-market papers where available.
+%  Equity/FX papers are used ONLY for foundational theory
+%  (microstructure models, MDH, ARCH/GARCH, statistical tests).
+%  Non-crypto papers are tagged or .
+% ============================================================
+
+% ── Market Microstructure Theory ────────────────────────────────────
+
+@book{OHara1995,
+  author    = {O'Hara, Maureen},
+  title     = {Market Microstructure Theory},
+  publisher = {Blackwell},
+  address   = {Cambridge, MA},
+  year      = {1995}
+}
+
+@article{Easley_OHara1992,
+  author  = {Easley, David and O'Hara, Maureen},
+  title   = {Time and the Process of Security Price Adjustment},
+  journal = {Journal of Finance},
+  volume  = {47},
+  number  = {2},
+  pages   = {577--605},
+  year    = {1992},
+  doi     = {10.1111/j.1540-6261.1992.tb04402.x}
+}
+
+@article{Kyle1985,
+  author  = {Kyle, Albert S.},
+  title   = {Continuous Auctions and Insider Trading},
+  journal = {Econometrica},
+  volume  = {53},
+  number  = {6},
+  pages   = {1315--1335},
+  year    = {1985},
+  doi     = {10.2307/1913210}
+}
+
+@article{GlostenMilgrom1985,
+  author  = {Glosten, Lawrence R. and Milgrom, Paul R.},
+  title   = {Bid, Ask and Transaction Prices in a Specialist Market
+             with Heterogeneously Informed Traders},
+  journal = {Journal of Financial Economics},
+  volume  = {14},
+  number  = {1},
+  pages   = {71--100},
+  year    = {1985},
+  doi     = {10.1016/0304-405X(85)90044-3}
+}
+
+@article{Hasbrouck1991,
+  author  = {Hasbrouck, Joel},
+  title   = {Measuring the Information Content of Stock Trades},
+  journal = {Journal of Finance},
+  volume  = {46},
+  number  = {1},
+  pages   = {179--207},
+  year    = {1991},
+  doi     = {10.2307/2328693}
+}
+
+% FIX-8 NEW: Roll (1984) implicit bid-ask spread estimator
+% Cited by name in Easley et al. 2024 (Binance microstructure paper)
+@article{Roll1984,
+  author  = {Roll, Richard},
+  title   = {A Simple Implicit Measure of the Effective Bid-Ask Spread
+             in an Efficient Market},
+  journal = {Journal of Finance},
+  volume  = {39},
+  number  = {4},
+  pages   = {1127--1139},
+  year    = {1984},
+  doi     = {10.1111/j.1540-6261.1984.tb03897.x},
+}
+
+% Dollar-bar frequency linked to informed trading / VPIN 
+@article{Easley_Lopez_OHara2012,
+  author  = {Easley, David and L{\'o}pez de Prado, Marcos M. and O'Hara, Maureen},
+  title   = {Flow Toxicity and Liquidity in a High-Frequency World},
+  journal = {Review of Financial Studies},
+  volume  = {25},
+  number  = {5},
+  pages   = {1457--1493},
+  year    = {2012},
+  doi     = {10.1093/rfs/hhs053}
+}
+
+% ── Mixture-of-Distributions Hypothesis & Subordination ─────────────
+
+@article{Clark1973,
+  author  = {Clark, Peter K.},
+  title   = {A Subordinated Stochastic Process Model with Finite Variance
+             for Speculative Prices},
+  journal = {Econometrica},
+  volume  = {41},
+  number  = {1},
+  pages   = {135--155},
+  year    = {1973},
+  doi     = {10.2307/1913889}
+}
+
+@article{Tauchen_Pitts1983,
+  author  = {Tauchen, George E. and Pitts, Mark},
+  title   = {The Price Variability--Volume Relationship on Speculative Markets},
+  journal = {Econometrica},
+  volume  = {51},
+  number  = {2},
+  pages   = {485--505},
+  year    = {1983},
+  doi     = {10.2307/1912002}
+}
+
+@article{Andersen1996,
+  author  = {Andersen, Torben G.},
+  title   = {Return Volatility and Trading Volume: An Information Flow
+             Interpretation of Stochastic Volatility},
+  journal = {Journal of Finance},
+  volume  = {51},
+  number  = {1},
+  pages   = {169--204},
+  year    = {1996},
+  doi     = {10.1111/j.1540-6261.1996.tb05206.x}
+}
+
+@article{Ane_Geman2000,
+  author  = {An{\'e}, Thierry and Geman, H{\'e}lyette},
+  title   = {Order Flow, Transaction Clock, and Normality of Asset Returns},
+  journal = {Journal of Finance},
+  volume  = {55},
+  number  = {5},
+  pages   = {2259--2284},
+  year    = {2000},
+  doi     = {10.1111/0022-1082.00265}
+}
+
+% ── Efficient Markets / Random Walk — Foundational ──────────────────
+
+% FIX-6 NEW: Samuelson (1965) — proves prices fluctuate randomly
+% The formal random walk null that motivates activity-based bars.
+@article{Samuelson1965,
+  author  = {Samuelson, Paul A.},
+  title   = {Proof That Properly Anticipated Prices Fluctuate Randomly},
+  journal = {Industrial Management Review},
+  volume  = {6},
+  number  = {2},
+  pages   = {41--49},
+  year    = {1965},
+}
+
+% FIX-7 NEW: Fama (1970) Efficient Market Hypothesis
+% Provides the benchmark that information bars implicitly test against.
+@article{Fama1970,
+  author  = {Fama, Eugene F.},
+  title   = {Efficient Capital Markets: {A} Review of Theory and Empirical Work},
+  journal = {Journal of Finance},
+  volume  = {25},
+  number  = {2},
+  pages   = {383--417},
+  year    = {1970},
+  doi     = {10.2307/2325486},
+}
+
+% ── Return Distributions & Volatility — Foundational Theory ─────────
+
+@article{Mandelbrot1963,
+  author  = {Mandelbrot, Benoit},
+  title   = {The Variation of Certain Speculative Prices},
+  journal = {Journal of Business},
+  volume  = {36},
+  number  = {4},
+  pages   = {394--419},
+  year    = {1963},
+  doi     = {10.1086/294632}
+}
+
+@article{Engle1982,
+  author  = {Engle, Robert F.},
+  title   = {Autoregressive Conditional Heteroskedasticity with Estimates
+             of the Variance of {United Kingdom} Inflation},
+  journal = {Econometrica},
+  volume  = {50},
+  number  = {4},
+  pages   = {987--1007},
+  year    = {1982},
+  doi     = {10.2307/1912773}
+}
+
+@article{Bollerslev1986,
+  author  = {Bollerslev, Tim},
+  title   = {Generalized Autoregressive Conditional Heteroskedasticity},
+  journal = {Journal of Econometrics},
+  volume  = {31},
+  number  = {3},
+  pages   = {307--327},
+  year    = {1986},
+  doi     = {10.1016/0304-4076(86)90063-1}
+}
+
+% ── Bitcoin / Crypto Statistical Properties — EMPIRICAL CRYPTO ───────────────
+
+% Fat tails, autocorrelation, long memory in Bitcoin returns
+@article{Bariviera2017,
+  author  = {Bariviera, Aurelio F. and Basgall, Mar{\'i}a Jos{\'e}
+             and Hasper{\'u}e, Waldo and Naiouf, Marcelo},
+  title   = {Some Stylized Facts of the {Bitcoin} Market},
+  journal = {Physica A: Statistical Mechanics and its Applications},
+  volume  = {484},
+  pages   = {82--90},
+  year    = {2017},
+  doi     = {10.1016/j.physa.2017.04.159}
+}
+
+% Bitcoin GARCH volatility clustering and heteroskedasticity
+@article{Katsiampa2017,
+  author  = {Katsiampa, Paraskevi},
+  title   = {Volatility Estimation for {Bitcoin}: {A} Comparison of
+             {GARCH} Models},
+  journal = {Economics Letters},
+  volume  = {158},
+  pages   = {3--6},
+  year    = {2017},
+  doi     = {10.1016/j.econlet.2017.06.023}
+}
+
+% Bitcoin return inefficiency, autocorrelation in crypto returns
+@article{Urquhart2016,
+  author  = {Urquhart, Andrew},
+  title   = {The Inefficiency of {Bitcoin}},
+  journal = {Economics Letters},
+  volume  = {148},
+  pages   = {80--82},
+  year    = {2016},
+  doi     = {10.1016/j.econlet.2016.09.019}
+}
+
+% Bitcoin as speculative asset with extreme volatility
+@article{Baur_etal2018,
+  author  = {Baur, Dirk G. and Hong, KiHoon and Lee, Adrian D.},
+  title   = {Bitcoin: Medium of Exchange or Speculative Assets?},
+  journal = {Journal of International Financial Markets,
+             Institutions and Money},
+  volume  = {54},
+  pages   = {177--189},
+  year    = {2018},
+  doi     = {10.1016/j.intfin.2017.12.004}
+}
+
+% FIX-9 NEW: Brauneis & Mestel (2018) — crypto efficiency at different
+% sampling frequencies. Most directly relevant crypto efficiency paper.
+@article{Brauneis_Mestel2018,
+  author  = {Brauneis, Alexander and Mestel, Roland},
+  title   = {Price Discovery of Cryptocurrencies: {Bitcoin} and Beyond},
+  journal = {Finance Research Letters},
+  volume  = {27},
+  pages   = {144--151},
+  year    = {2018},
+  doi     = {10.1016/j.frl.2018.02.013},
+}
+
+% ── Information-Driven Bar Construction ──────────────────────────────────────
+
+@book{LopezdePrado2018,
+  author    = {L{\'o}pez de Prado, Marcos},
+  title     = {Advances in Financial Machine Learning},
+  publisher = {Wiley},
+  address   = {Hoboken, NJ},
+  year      = {2018},
+  isbn      = {978-1-119-48208-6}
+}
+
+% Bar construction methodology reference 
+@book{Kaufman2013,
+  author    = {Kaufman, Perry J.},
+  title     = {Trading Systems and Methods},
+  edition   = {5th},
+  publisher = {Wiley},
+  address   = {Hoboken, NJ},
+  year      = {2013},
+  isbn      = {978-1-118-04350-3}
+}
+
+% ── Machine Learning in Finance ───────────────────────────────────────────────
+
+@book{Dixon_Halperin_Bilokon2020,
+  author    = {Dixon, Matthew F. and Halperin, Igor and Bilokon, Paul},
+  title     = {Machine Learning in Finance: From Theory to Practice},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-41068-1}
+}
+
+% Survey of DL for financial time series incl. crypto
+@article{Sezer_Gudelek_Ozbayoglu2020,
+  author  = {Sezer, Omer Berat and Gudelek, M. Ugur and Ozbayoglu, Ahmet Murat},
+  title   = {Financial Time Series Forecasting with Deep Learning:
+             A Systematic Literature Review: 2005--2019},
+  journal = {Applied Soft Computing},
+  volume  = {90},
+  pages   = {106181},
+  year    = {2020},
+  doi     = {10.1016/j.asoc.2020.106181}
+}
+
+% ── Intraday Periodicity & Activity-Based Aggregation ───────────────
+
+@article{AndersenBollerslev1997,
+  author  = {Andersen, Torben G. and Bollerslev, Tim},
+  title   = {Intraday Periodicity and Volatility Persistence in Financial Markets},
+  journal = {Journal of Empirical Finance},
+  volume  = {4},
+  number  = {2--3},
+  pages   = {115--158},
+  year    = {1997},
+  doi     = {10.1016/S0927-5398(97)00004-2}
+}
+
+% Standard methodological reference for return autocorrelation testing 
+@article{LoBio1990,
+  author  = {Lo, Andrew W. and MacKinlay, A. Craig},
+  title   = {An Econometric Analysis of Nonsynchronous Trading},
+  journal = {Journal of Econometrics},
+  volume  = {45},
+  number  = {1--2},
+  pages   = {181--211},
+  year    = {1990},
+  doi     = {10.1016/0304-4076(90)90098-E}
+}
+
+% Foundational paper: volume-clock bars produce better-behaved series 
+@article{Easley2012TheVC,
+  title={The Volume Clock: Insights into the High-Frequency Paradigm},
+  author={David A. Easley and Marcos M. L{\'o}pez de Prado and Maureen O'Hara},
+  journal={The Journal of Portfolio Management},
+  year={2012},
+  volume={39},
+  number={1},
+  pages={19--29},
+  doi={10.3905/jpm.2012.39.1.019},
+  url={https://doi.org/10.3905/jpm.2012.39.1.019}
+}
+
+% ── Statistical Tests ─────────────────────────────────────────────────────────
+
+% BDS test for nonlinear dependence
+@article{BDS1996,
+  author  = {Brock, William A. and Dechert, W. Davis and
+             Scheinkman, Jose A. and LeBaron, Blake},
+  title   = {A Test for Independence Based on the Correlation Dimension},
+  journal = {Econometric Reviews},
+  volume  = {15},
+  number  = {3},
+  pages   = {197--235},
+  year    = {1996},
+  doi     = {10.1080/07474939608800353}
+}
+
+% Variance ratio test — Lo and MacKinlay 1988
+@article{LoMacKinlay1988,
+  author  = {Lo, Andrew W. and MacKinlay, A. Craig},
+  title   = {Stock Market Prices Do Not Follow Random Walks: Evidence from
+             a Simple Specification Test},
+  journal = {Review of Financial Studies},
+  volume  = {1},
+  number  = {1},
+  pages   = {41--66},
+  year    = {1988},
+  doi     = {10.1093/rfs/1.1.41}
+}
+
+% Ljung-Box test
+@article{LjungBox1978,
+  author  = {Ljung, Greta M. and Box, George E. P.},
+  title   = {On a Measure of Lack of Fit in Time Series Models},
+  journal = {Biometrika},
+  volume  = {65},
+  number  = {2},
+  pages   = {297--303},
+  year    = {1978},
+  doi     = {10.1093/biomet/65.2.297}
+}
+
+% Jarque-Bera normality test
+@article{JarqueBera1980,
+  author  = {Jarque, Carlos M. and Bera, Anil K.},
+  title   = {Efficient Tests for Normality, Homoscedasticity and Serial
+             Independence of Regression Residuals},
+  journal = {Economics Letters},
+  volume  = {6},
+  number  = {3},
+  pages   = {255--259},
+  year    = {1980},
+  doi     = {10.1016/0165-1765(80)90024-5}
+}
+
+% ADF stationarity test
+@article{DickeyFuller1979,
+  author  = {Dickey, David A. and Fuller, Wayne A.},
+  title   = {Distribution of the Estimators for Autoregressive Time Series
+             with a Unit Root},
+  journal = {Journal of the American Statistical Association},
+  volume  = {74},
+  number  = {366},
+  pages   = {427--431},
+  year    = {1979},
+  doi     = {10.2307/2286348}
+}
+
+% KPSS stationarity test
+@article{KPSS1992,
+  author  = {Kwiatkowski, Denis and Phillips, Peter C. B. and
+             Schmidt, Peter and Shin, Yongcheol},
+  title   = {Testing the Null Hypothesis of Stationarity Against the
+             Alternative of a Unit Root},
+  journal = {Journal of Econometrics},
+  volume  = {54},
+  number  = {1--3},
+  pages   = {159--178},
+  year    = {1992},
+  doi     = {10.1016/0304-4076(92)90104-Y}
+}
+
+% Shannon entropy as information measure
+@book{Shannon1948,
+  author    = {Shannon, Claude E. and Weaver, Warren},
+  title     = {The Mathematical Theory of Communication},
+  publisher = {University of Illinois Press},
+  address   = {Urbana, IL},
+  year      = {1949}
+}
+
+% ── Crypto Market Microstructure — EMPIRICAL CRYPTO ──────────────────────────
+
+% Crypto microstructure — Easley et al. on Binance data 
+@techreport{Easley_OHara_2024,
+  author      = {Easley, David and O'Hara, Maureen and
+                 Yang, Songshan and Zhang, Zhibai},
+  title       = {Microstructure and Market Dynamics in Crypto Markets},
+  institution = {SSRN},
+  year        = {2024},
+  note        = {Available at SSRN: \url{https://ssrn.com/abstract=4814346}},
+  doi         = {10.2139/ssrn.4814346}
+}
+
+% Cross-exchange arbitrage using tick data 
+@article{Makarov_Schoar2020,
+  author  = {Makarov, Igor and Schoar, Antoinette},
+  title   = {Trading and Arbitrage in Cryptocurrency Markets},
+  journal = {Journal of Financial Economics},
+  volume  = {135},
+  number  = {2},
+  pages   = {293--319},
+  year    = {2020},
+  doi     = {10.1016/j.jfineco.2019.07.001}
+}
+
+% Cryptocurrency return factors 
+@article{Liu_Tsyvinski_Wu2022,
+  author  = {Liu, Yukun and Tsyvinski, Aleh and Wu, Xi},
+  title   = {Common Risk Factors in Cryptocurrency},
+  journal = {Journal of Finance},
+  volume  = {77},
+  number  = {2},
+  pages   = {1133--1177},
+  year    = {2022},
+  doi     = {10.1111/jofi.13119}
+}
+
+% Risks and returns of cryptocurrency 
+@article{Liu_Tsyvinski2021,
+  author  = {Liu, Yukun and Tsyvinski, Aleh},
+  title   = {Risks and Returns of Cryptocurrency},
+  journal = {Review of Financial Studies},
+  volume  = {34},
+  number  = {6},
+  pages   = {2689--2727},
+  year    = {2021},
+  doi     = {10.1093/rfs/hhaa113}
+}
+
+% ── Most Related Recent Work ──────────────────────────────────────────────────
+
+% FIX-10: Full author list provided for journal submission
+@article{Gradzki_etal2025,
+  author  = {Gr{\k{a}}dzki, Piotr and Biesaga, Micha{\l} and
+             Andrzejewski, Grzegorz and Gawe{\l}, Piotr and
+             Szymczak, Pawe{\l} and Twardowski, Bart{\l}omiej},
+  title   = {Algorithmic Crypto Trading Using Information-Driven Bars,
+             Triple Barrier Labeling and Deep Learning},
+  journal = {Financial Innovation},
+  volume  = {11},
+  pages   = {136},
+  year    = {2025},
+  doi     = {10.1186/s40854-025-00866-w}
+}
+
+% Comprehensive survey of cryptocurrency trading 
+@article{Fang_etal2022,
+  author  = {Fang, Fan and Ventre, Carmine and Basios, Michail and
+             Kanthan, Leslie and Martinez-Rego, David and
+             Wu, Fan and Li, Lingbo},
+  title   = {Cryptocurrency Trading: A Comprehensive Survey},
+  journal = {Financial Innovation},
+  volume  = {8},
+  number  = {1},
+  pages   = {13},
+  year    = {2022},
+  doi     = {10.1186/s40854-021-00321-6}
+}
+
+% ── Historical Foundational Papers ───────────────────────────────────────────
+
+% Osborne 1959 — transaction time vs calendar time, Gaussian returns 
+@article{Osborne1959,
+  author  = {Osborne, M. F. M.},
+  title   = {Brownian Motion in the Stock Market},
+  journal = {Operations Research},
+  volume  = {7},
+  number  = {2},
+  pages   = {145--173},
+  year    = {1959},
+  doi     = {10.1287/opre.7.2.145}
+}
+
+% Working 1934 — earliest evidence of sampling-induced serial correlation 
+@article{Working1934,
+  author  = {Working, Holbrook},
+  title   = {A Random-Difference Series for Use in the Analysis of Time Series},
+  journal = {Journal of the American Statistical Association},
+  volume  = {29},
+  number  = {185},
+  pages   = {11--24},
+  year    = {1934},
+  doi     = {10.1080/01621459.1934.10502683}
+}
+
+% ── Section III Citations ─────────────────────────────────────────────────────
+
+% Binance exchange and aggTrade data format
+@misc{Binance2024,
+  author       = {{Binance}},
+  title        = {Binance {API} Documentation: {aggTrades} Endpoint
+                  ({USDT}-Margined Futures)},
+  year         = {2024},
+  howpublished = {\url{https://binance-docs.github.io/apidocs/futures/en/}},
+  note         = {Accessed: 2024}
+}
+
+% FIX-16: Wilder (1978) now cited in text at Section I-C EMA mention
+@book{Wilder1978,
+  author    = {Wilder, J. Welles},
+  title     = {New Concepts in Technical Trading Systems},
+  publisher = {Trend Research},
+  address   = {Greensboro, NC},
+  year      = {1978}
+}
+
+% Realized volatility — Andersen, Bollerslev, Diebold, Labys
+@article{Andersen_etal2003,
+  author  = {Andersen, Torben G. and Bollerslev, Tim and
+             Diebold, Francis X. and Labys, Paul},
+  title   = {Modeling and Forecasting Realized Volatility},
+  journal = {Econometrica},
+  volume  = {71},
+  number  = {2},
+  pages   = {579--625},
+  year    = {2003},
+  doi     = {10.1111/1468-0262.00418}
+}
+
+% ── Additional Historical Foundational Papers ─────────────────────────────────
+
+% Bachelier (1900) — origin of Brownian motion in prices 
+% The intellectual root of the entire chain Working→Osborne→Clark.
+% First mathematical model of price as a random walk.
+@phdthesis{Bachelier1900,
+  author  = {Bachelier, Louis},
+  title   = {Th{\'e}orie de la Sp{\'e}culation},
+  school  = {Acad{\'e}mie des Sciences de Paris},
+  year    = {1900},
+  note    = {Reprinted in: Cootner, P.~H. (Ed.), \textit{The Random Character
+             of Stock Market Prices}, MIT Press, 1964, pp.~17--78.
+             First mathematical model of price as a random walk.}
+}
+
+% Mandelbrot & Taylor (1967) — sampling in transaction time 
+% Directly argues that transaction-time sampling produces more stable
+% return distributions than calendar-time sampling. The missing bridge
+% between Mandelbrot (1963) and Clark (1973).
+@article{MandelbrotTaylor1967,
+  author  = {Mandelbrot, Benoit and Taylor, Howard M.},
+  title   = {On the Distribution of Stock Price Differences},
+  journal = {Operations Research},
+  volume  = {15},
+  number  = {6},
+  pages   = {1057--1062},
+  year    = {1967},
+  doi     = {10.1287/opre.15.6.1057},
+}
+
+% Cont (2001) — stylised facts of asset returns 
+% THE canonical reference for fat tails, volatility clustering, and
+% autocorrelation of squared returns. Section II-B discusses these
+% properties for Bitcoin without citing this foundational survey.
+@article{Cont2001,
+  author  = {Cont, Rama},
+  title   = {Empirical Properties of Asset Returns: Stylised Facts
+             and Statistical Issues},
+  journal = {Quantitative Finance},
+  volume  = {1},
+  number  = {2},
+  pages   = {223--236},
+  year    = {2001},
+  doi     = {10.1080/713665670},
+}
+
+% Andersen, Bollerslev, Diebold & Ebens (2001) — distribution of
+% realized volatility [THEORY/METHOD]
+% The RFS paper establishing realized volatility as an estimator from
+% high-frequency data. Equation (7) of the present paper (tick
+% realized volatility signal) rests directly on this framework.
+@article{Andersen_etal2001,
+  author  = {Andersen, Torben G. and Bollerslev, Tim and
+             Diebold, Francis X. and Ebens, Heiko},
+  title   = {The Distribution of Realized Stock Return Volatility},
+  journal = {Journal of Financial Economics},
+  volume  = {61},
+  number  = {1},
+  pages   = {43--76},
+  year    = {2001},
+  doi     = {10.1016/S0304-405X(01)00055-1},
+  note    = {Establishes the realized volatility estimator from high-frequency data.}
+}
+
+% Nakamoto (2008) — Bitcoin whitepaper 
+% The original Bitcoin specification. Should appear when Bitcoin
+% is first introduced as the asset under study.
+@misc{Nakamoto2008,
+  author       = {Nakamoto, Satoshi},
+  title        = {Bitcoin: A Peer-to-Peer Electronic Cash System},
+  year         = {2008},
+  howpublished = {\url{https://bitcoin.org/bitcoin.pdf}},
+  note         = {Original Bitcoin whitepaper.}
+}
+
+% Dacorogna, Gencay, Muller, Olsen & Pictet (2001) — HF Finance textbook
+% The standard reference for activity-time sampling and the
+% theta-time / tick-time framework in high-frequency finance.
+@book{Dacorogna_etal2001,
+  author    = {Dacorogna, Michel M. and Gen{\c{c}}ay, Ramazan and
+               M{\"u}ller, Ulrich A. and Olsen, Richard B. and
+               Pictet, Olivier V.},
+  title     = {An Introduction to High-Frequency Finance},
+  publisher = {Academic Press},
+  address   = {San Diego, CA},
+  year      = {2001},
+  isbn      = {978-0-12-279671-5},
+  note      = {Standard textbook reference for activity-time
+               (theta-time) sampling and high-frequency data analysis.}
+}
+
+% ── Recent High-Impact Papers (2017-2023) ────────────────────────────────────
+
+% Griffin & Shams (2020) — Bitcoin price manipulation via Tether 
+% Journal of Finance 2020. Documents how tether issuance drove BTC price.
+% Most cited recent paper on crypto market structure anomalies.
+@article{Griffin_Shams2020,
+  author  = {Griffin, John M. and Shams, Amin},
+  title   = {Is {Bitcoin} Really Un-Tethered?},
+  journal = {Journal of Finance},
+  volume  = {75},
+  number  = {4},
+  pages   = {1913--1964},
+  year    = {2020},
+  doi     = {10.1111/jofi.12903}
+}
+
+% Nadarajah & Chu (2017) — Bitcoin inefficiency with 8 statistical tests 
+% Companion to Urquhart (2016) — confirms inefficiency is not test-dependent.
+@article{Nadarajah_Chu2017,
+  author  = {Nadarajah, Saralees and Chu, Jeffrey},
+  title   = {On the Inefficiency of {Bitcoin}},
+  journal = {Economics Letters},
+  volume  = {150},
+  pages   = {6--9},
+  year    = {2017},
+  doi     = {10.1016/j.econlet.2016.10.033}
+}
+
+% Tran & Leirvik (2020) — time-varying Bitcoin efficiency 
+% Finance Research Letters. Efficiency fluctuates over time — supports
+% the adaptive threshold design.
+@article{Tran_Leirvik2020,
+  author  = {Tran, Vu Le and Leirvik, Thomas},
+  title   = {A Simple but Powerful Measure of Market Efficiency},
+  journal = {Finance Research Letters},
+  volume  = {32},
+  pages   = {101191},
+  year    = {2020},
+  doi     = {10.1016/j.frl.2019.04.012}
+}
+
+% Biais et al. (2023) — equilibrium Bitcoin pricing 
+% Journal of Finance 2023. Theoretical model of BTC price formation
+% grounded in mining/validation process. Most recent top-tier BTC theory.
+@article{Biais_etal2023,
+  author  = {Biais, Bruno and Bisiere, Christophe and Bouvard, Matthieu
+             and Casamatta, Catherine and Menkveld, Albert J.},
+  title   = {Equilibrium {Bitcoin} Pricing},
+  journal = {Journal of Finance},
+  volume  = {78},
+  number  = {2},
+  pages   = {967--1014},
+  year    = {2023},
+  doi     = {10.1111/jofi.13206}
+}
+
+% Lim & Zohren (2021) — deep learning for time-series survey 
+% Philosophical Transactions Royal Society A 2021. Covers effect of
+% data representation on sequence model performance. More recent than
+% Sezer (2020) and explicitly relevant to bar-series ML applications.
+@article{Lim_Zohren2021,
+  author  = {Lim, Bryan and Zohren, Stefan},
+  title   = {Time-Series Forecasting with Deep Learning: A Survey},
+  journal = {Philosophical Transactions of the Royal Society A},
+  volume  = {379},
+  number  = {2194},
+  pages   = {20200209},
+  year    = {2021},
+  doi     = {10.1098/rsta.2020.0209}
+}
