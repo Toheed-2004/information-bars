@@ -2963,6 +2963,15 @@ _BOT_2   = 0.34   # combined DE — 4 legend rows (series + CI band)
 
 _INK = "#1A1A1A"  # near-black for all text/spines — prints as solid black
 
+# Shared x-axis limits for ALL return-distribution panels (fig_DE_*), so the
+# six bar-type figures can be compared on a common horizontal scale. The bound
+# is symmetric about zero and wide enough to contain the 99.5th percentile of
+# every series in the six-year dataset (widest: minute range/volatility at
+# |r| ~ 0.057); the narrow tick series (|r| ~ 0.010) then appear as centred,
+# taller peaks rather than being stretched to fill their own axis. Set to None
+# to fall back to per-figure auto-scaling.
+_RETDIST_XLIM = (-0.06, 0.06)
+
 
 def _sa_style(ax):
     """Apply clean, journal-ready axis style (white background, bold black ink)."""
@@ -3117,8 +3126,12 @@ def _draw_panel_D(ax, ra, rb, rc, ta, tb, tc):
     # so tight that 32% of the wider series returns fall outside — making its
     # KDE and Gaussian appear as an invisible flat line near density=0.
     _series_r = [ra, rb] + ([rc] if rc is not None else [])
-    lo = min(np.percentile(r, 0.5)  for r in _series_r)
-    hi = max(np.percentile(r, 99.5) for r in _series_r)
+    if _RETDIST_XLIM is not None:
+        # Shared limits across every bar-type figure for cross-figure comparison.
+        lo, hi = _RETDIST_XLIM
+    else:
+        lo = min(np.percentile(r, 0.5)  for r in _series_r)
+        hi = max(np.percentile(r, 99.5) for r in _series_r)
     xfit = np.linspace(lo, hi, 500)
 
     series = [

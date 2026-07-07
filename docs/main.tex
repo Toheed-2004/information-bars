@@ -14,6 +14,7 @@
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 \usepackage{multirow}
 \usepackage{float}
+\usepackage{enumitem}
 
 \usepackage{microtype}
 \usepackage{textcomp}
@@ -28,6 +29,10 @@
 }
 
 \usepackage{placeins}   % provides \FloatBarrier
+
+% Compress consecutive citation numbers into ranges, e.g. [8], [9], [10], [11]
+% renders as [8]--[11]. Must be loaded before hyperref.
+\usepackage[nospace]{cite}
 
 \usepackage[colorlinks=false,pdfborder={0 0 0}]{hyperref}
 
@@ -67,7 +72,7 @@ resolution on bar quality has not been systematically studied: practitioners
 routinely construct information bars from pre-aggregated one-minute OHLCV data
 rather than from raw tick records, yet the two data sources produce
 fundamentally different accumulation signals.
-This paper provides the first controlled comparison of six information bar
+This paper provides a controlled comparison of six information bar
 types (dollar, volume, volatility, range, Renko, and hybrid bars) constructed
 from both raw Binance aggTrade tick data and one-minute OHLCV bars for the
 BTCUSDT USDT-margined perpetual futures market over a six-year period spanning
@@ -309,14 +314,38 @@ systematic rigour in the academic literature.
 \subsection{Contribution of This Paper}
 
 This paper fills that gap.
-We implement six information-driven bar types in two parallel
-pipelines (one operating on raw Binance aggTrade tick data and one
-operating on Binance one-minute OHLCV bars) and compare both against
-traditional one-minute calendar bars as a formal baseline.
-Both pipelines share a common adaptive calibration framework, and each
-tick-level implementation uses a strictly tick-native signal, ensuring
-genuine methodological differentiation rather than mere resolution
-upscaling.
+Its specific contributions are as follows.
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,topsep=3pt]
+\item \textbf{A frequency-controlled tick-versus-minute comparison.}
+  We isolate input data resolution as the sole experimental variable by
+  driving two otherwise-identical pipelines from raw Binance aggTrade tick
+  data and from pre-aggregated one-minute OHLCV bars, with both calibrated
+  through a common adaptive framework and benchmarked against fixed-interval
+  calendar bars.
+\item \textbf{Six information bar types under one protocol.}
+  Dollar, volume, volatility, range, Renko, and hybrid bars are implemented
+  and evaluated side by side, rather than the single bar type (typically
+  dollar or volume) studied in most prior work.
+\item \textbf{Adaptive EMA threshold calibration.}
+  Thresholds adapt online through an exponentially weighted moving average
+  whose rate is itself governed by a self-monitoring stability routine,
+  replacing the static thresholds common in the literature.
+\item \textbf{Strictly tick-native construction logic.}
+  Each tick-level bar type accumulates its activity signal from individual
+  trade prices and sizes (exact within-bar excursions, displacements, and
+  dollar volume), ensuring genuine methodological differentiation rather than
+  mere resolution upscaling of the minute signal.
+\item \textbf{A matched-frequency robustness analysis.}
+  We coarsen the tick series to the minute pipeline's bar count to separate
+  genuine resolution effects from sampling-frequency artefacts, a confound
+  that otherwise contaminates raw cross-resolution comparisons.
+\item \textbf{A six-year public cryptocurrency dataset.}
+  All results are computed on continuous BTCUSDT USDT-margined perpetual
+  futures data spanning January 2020 to December 2025, covering multiple
+  volatility regimes, with the full implementation released as replication
+  materials.
+\end{enumerate}
 
 Both pipelines are evaluated across eight statistical quality
 criteria (detailed in Section~\ref{subsec:evaluation}) drawn from the
@@ -796,6 +825,35 @@ $[\alpha_{\min},\alpha_{\max}]$: high threshold variability (unstable
 market conditions) raises $\alpha$ for faster adaptation, while low
 variability (stable conditions) lowers $\alpha$ for smoother tracking.
 
+\textbf{Why an EMA?}
+The threshold update in \eqref{eq:ema_update} is deliberately the simplest
+estimator that satisfies the three requirements of an online bar-sampling
+clock, and we considered several alternatives before adopting it.
+A \emph{rolling median} or fixed-window \emph{quantile} is more robust to
+outliers, but requires buffering the last $w$ bar sizes and re-sorting them at
+every close; at the tick pipeline's tens of millions of updates this is both
+memory- and compute-heavier, and it introduces a hard window edge that
+discards information abruptly rather than decaying it.
+An \emph{exponentially weighted variance} estimator targets the second moment
+of activity, whereas the quantity a bar-closing rule must track is the
+\emph{level} of typical activity; variance adaptation would additionally have
+to be paired with a level estimator, reintroducing the EMA we already use.
+A \emph{Kalman filter} is the natural optimal choice under an explicit
+linear-Gaussian state-space model, but activity sizes are strongly
+non-Gaussian and heavy-tailed (Section~\ref{sec:results}), so the Kalman
+optimality guarantee does not hold, and the filter would demand process- and
+observation-noise covariances that are themselves unknown and regime-varying.
+The EMA, by contrast, is a constant-memory $O(1)$-per-bar recursion that
+decays old information smoothly, exposes a single interpretable rate parameter
+$\alpha$, and---because $\alpha$ is itself adapted from the recent
+coefficient of variation---already recovers the main practical benefit of a
+Kalman filter (faster tracking when the series is volatile, smoother tracking
+when it is calm) without its distributional assumptions.
+The bounded update $\min(s_n, 2\hat{\theta}_n)$ supplies the outlier
+robustness that motivates the median alternative.
+A controlled ablation quantifying the sensitivity of bar quality to the choice
+of adaptation estimator is left to future work.
+
 \textbf{Duration constraints.}
 Both pipelines enforce a minimum duration $d_{\min}$ and a maximum
 duration $d_{\max}$ per bar, independently of the activity threshold.
@@ -830,19 +888,55 @@ distributional normality (from the mixture-of-distributions hypothesis),
 serial independence (the primary de~Prado criterion), and information
 density.
 
-\textbf{Multiple-testing note.}
+\textbf{Primary metrics versus secondary diagnostics.}
+Although eight criteria are computed, they are not weighted equally in
+our interpretation, and we designate a small primary set to which the
+central claims of the paper are anchored.
+The \emph{primary} metrics are the variance-ratio deviation
+$|\mathrm{VR}(4){-}1|$, the lag-1 autocorrelation magnitude
+$|\mathrm{AC}(1)|$, and excess kurtosis: the first two are effect-size
+measures of random-walk conformance---the core property information bars
+are designed to deliver---and the third is the standard scalar summary of
+tail heaviness under the mixture-of-distributions hypothesis.
+All remaining quantities (Jarque-Bera, Ljung-Box $p$-values, bar-size CV,
+Shannon entropy, timeout percentage, and the supplementary BDS, ARCH-LM,
+KS, and Mann-Whitney diagnostics) are treated as \emph{secondary}: they
+characterise, corroborate, or contextualise the primary findings but do
+not by themselves establish them.
+This ordering matters because, as discussed next, the secondary
+$p$-value-based tests are of limited discriminating value at the sample
+sizes studied.
+
+\textbf{Effect sizes over $p$-values at large $N$.}
+The bar series analysed here contain from roughly thirty thousand to over
+two hundred thousand observations.
+At such sample sizes, any economically negligible departure from a null
+hypothesis is detected with overwhelming statistical significance: the
+Ljung-Box and Jarque-Bera tests return $p \approx 0$ for essentially every
+series, including those whose autocorrelation is economically trivial.
+A rejection therefore conveys little about \emph{how far} a series departs
+from a random walk.
+For this reason we base comparative claims on effect-size magnitudes---the
+value of $|\mathrm{AC}(1)|$ and the deviation $|\mathrm{VR}(4){-}1|$---rather
+than on the binary outcome of the associated significance test, and we
+report Ljung-Box $p$-values chiefly to document that the sample-size regime
+renders them uniformly rejecting rather than to rank bar types.
+
+\textbf{Descriptive, not inferential, use of the tests.}
 The evaluation applies statistical tests for eight criteria across six
 bar types and three series (minute, tick, time bar), producing 48
 primary comparisons.
-No formal multiple-testing correction (such as Holm-Bonferroni or
-Benjamini-Hochberg) is applied, as the objective is characterisation
-of cross-bar patterns rather than binary accept/reject decisions at a
+The tests are used descriptively rather than inferentially: the objective
+is characterisation of cross-bar patterns through comparable, standardised
+summary statistics, not binary accept/reject decisions at a controlled
 family-wise error rate.
-Results should be interpreted in their totality: the consistent
+Because no formal decision procedure is being run, no multiple-testing
+correction (such as Holm-Bonferroni or Benjamini-Hochberg) is applied or
+required; correspondingly, individual $p$-values near conventional
+thresholds carry no special status.
+Results should instead be read in their totality: the consistent
 directional patterns documented across multiple bar types and multiple
-criteria are more informative than any individual test outcome, and
-individual p-values near conventional thresholds should not be treated
-as definitive.
+criteria are more informative than any individual test outcome.
 
 \begin{table}[tp]
 \caption{Statistical Evaluation Criteria}
@@ -887,7 +981,7 @@ The BDS test at embedding dimensions 2 and 3~\cite{BDS1996} detects
 nonlinear serial dependence invisible to autocorrelation tests.
 Bitcoin returns exhibit nonlinear GARCH-type dynamics~\cite{Katsiampa2017}
 that may persist in information bars even after linear autocorrelation
-is eliminated; the BDS test is therefore a necessary complement to
+is accounted for; the BDS test is therefore a necessary complement to
 the Ljung-Box criterion.
 
 \textbf{Volatility clustering.}
@@ -1701,13 +1795,16 @@ minute pipeline checks closure only at minute boundaries and produces
 bars of several hours' duration on average (21,079~s mean).
 
 \textbf{Renko figure note.}
-In Fig.~\ref{fig:renko}, the minute pipeline (blue) distribution
-appears compressed near zero owing to the scale difference between
-the two series: minute Renko returns have standard deviation $0.0158$
-while tick Renko returns have standard deviation $0.0021$ (7.5-fold
-difference).
-The blue Gaussian fit is present but spans a much wider range, appearing
-nearly flat at the scale of the tick distribution.
+Fig.~\ref{fig:renko} is drawn on the common return axis
+($[-0.06, 0.06]$) shared by all six bar-type figures.
+On this axis the two Renko series display a pronounced scale difference:
+tick Renko returns have standard deviation $0.0034$ while minute Renko
+returns have standard deviation $0.0170$ (a roughly five-fold difference).
+Because the density curves integrate to one, the narrow tick series (red)
+forms a tall, sharply peaked distribution concentrated near zero, whereas
+the wider minute series (blue) is lower in amplitude and spread across a
+broader range; the correspondingly wide fitted Gaussian for the minute
+series therefore appears low and flat relative to the tick peak.
 This is a direct visual consequence of the resolution-scale mismatch,
 not an artefact.
 
@@ -1717,10 +1814,13 @@ The variance ratio deviation at holding period 4 is
 $|\mathrm{VR}(4){-}1| = 0.020$ and the lag-1 autocorrelation magnitude
 is $|$AC$_1| = 0.002$ --- the lowest of any series across all bar types
 and pipelines.
-These results confirm that tick-level displacement checking eliminates
-nearly all short-horizon serial dependence, producing a return series
-that closely approximates a random walk at the time scale of individual
-displacement events.
+These results confirm that tick-level displacement checking substantially
+reduces short-horizon serial dependence, producing near-zero first-order
+autocorrelation and a return series that closely approximates a random walk
+at the time scale of individual displacement events; we note that the
+Ljung-Box test still formally rejects independence at this sample size
+(Section~\ref{subsec:evaluation}), so the reduction is a matter of effect-size
+magnitude rather than an exact elimination of serial dependence.
 The tick pipeline achieves 0.0\% timeout, confirming genuine
 displacement-signal closure.
 
@@ -2494,7 +2594,8 @@ than the unified feature set is a direct avenue for follow-up research.
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper has provided the first systematic comparison of six information bar
+This paper has provided a systematic, frequency-controlled comparison of six
+information bar
 types (dollar, volume, volatility, range, Renko, and hybrid bars) constructed
 from raw Binance aggTrade tick data and one-minute OHLCV bars for the BTCUSDT
 USDT-margined perpetual futures market, evaluated against fixed-interval time
